@@ -38,31 +38,79 @@ namespace gioco_tavolo
                     pictureBox2.Image = Properties.Resources.dice6;
                     break;
             }
+
+            int passi = 0;
+            int distanza = 64;
+            Random dado = new Random();
+
+            int numeroDado = dado.Next(1, 7); 
+
+           
+            for (int i = 0; i < numeroDado; i++)
+            {
+                passi++;
+
+                if (passi <= 7)
+                {
+                    pct_pedina.Left += distanza;
+                }
+
+                else if (passi <= 14)
+                {
+                    pct_pedina.Top -= distanza; 
+                }
+            }
         }
 
-       
-      
-
-
-        /*<private void button2_Click(object sender, EventArgs e)
+        private void pictureBox1_Click(object sender, EventArgs e)
         {
 
+        }
 
+        int passi = 0;
+        int casellePerRiga = 8;
+        int direzione = 1;
+        int distanza = 63;
 
+        private void btn_avanza_Click(object sender, EventArgs e)
+        {
+            passi++;
 
-            int passo = 10;
-
-
-            if (pictureBox2.Right + passo <= button2.Right)
+            if (passi <= 7)
             {
-                pictureBox2.Left += passo;
+                // Primi 7 clic: va a destra
+                pct_pedina.Left += distanza;
             }
-            else
+            else if (passi <= 14)
+            {
+                // Dal 8° al 14° clic (altri 7 passi): continua a salire verso l'alto
+                pct_pedina.Top -= distanza;
+            }
+        }
+
+
+
+
+
+            /*<private void button2_Click(object sender, EventArgs e)
             {
 
-                pictureBox2.Left = button2.Right - pictureBox2.Width;
-                MessageBox.Show("Traguardo raggiunto!");
-            }
-        }*/
-    }
+
+
+
+                int passo = 10;
+
+
+                if (pictureBox2.Right + passo <= button2.Right)
+                {
+                    pictureBox2.Left += passo;
+                }
+                else
+                {
+
+                    pictureBox2.Left = button2.Right - pictureBox2.Width;
+                    MessageBox.Show("Traguardo raggiunto!");
+                }
+            }*/
+        }
 }

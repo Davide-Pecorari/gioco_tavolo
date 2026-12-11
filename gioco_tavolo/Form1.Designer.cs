@@ -32,9 +32,11 @@
             btn_dado = new Button();
             label1 = new Label();
             pictureBox2 = new PictureBox();
-            pictureBox1 = new PictureBox();
+            pct_pedina = new PictureBox();
+            pictureBox3 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pct_pedina).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             SuspendLayout();
             // 
             // btn_dado
@@ -59,36 +61,49 @@
             // pictureBox2
             // 
             pictureBox2.BackgroundImageLayout = ImageLayout.Stretch;
-            pictureBox2.Location = new Point(107, 128);
+            pictureBox2.Location = new Point(93, 59);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(100, 50);
+            pictureBox2.Size = new Size(131, 119);
             pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox2.TabIndex = 3;
             pictureBox2.TabStop = false;
             // 
-            // pictureBox1
+            // pct_pedina
             // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(325, 59);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(118, 119);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 4;
-            pictureBox1.TabStop = false;
+            pct_pedina.Image = (Image)resources.GetObject("pct_pedina.Image");
+            pct_pedina.Location = new Point(280, 397);
+            pct_pedina.Name = "pct_pedina";
+            pct_pedina.Size = new Size(62, 41);
+            pct_pedina.SizeMode = PictureBoxSizeMode.StretchImage;
+            pct_pedina.TabIndex = 4;
+            pct_pedina.TabStop = false;
+            pct_pedina.Click += pictureBox1_Click;
+            // 
+            // pictureBox3
+            // 
+            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
+            pictureBox3.Location = new Point(280, 12);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new Size(508, 426);
+            pictureBox3.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox3.TabIndex = 5;
+            pictureBox3.TabStop = false;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(pictureBox1);
+            Controls.Add(pct_pedina);
+            Controls.Add(pictureBox3);
             Controls.Add(pictureBox2);
             Controls.Add(label1);
             Controls.Add(btn_dado);
             Name = "Form1";
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pct_pedina).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -97,6 +112,7 @@
         private Button btn_dado;
         private Label label1;
         private PictureBox pictureBox2;
-        private PictureBox pictureBox1;
+        private PictureBox pct_pedina;
+        private PictureBox pictureBox3;
     }
 }
