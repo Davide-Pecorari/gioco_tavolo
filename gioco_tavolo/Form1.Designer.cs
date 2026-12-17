@@ -33,15 +33,17 @@
             label1 = new Label();
             pictureBox2 = new PictureBox();
             pct_pedina = new PictureBox();
-            pictureBox3 = new PictureBox();
+            pct_gioco = new PictureBox();
+            pct_pedina1 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pct_pedina).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pct_gioco).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pct_pedina1).BeginInit();
             SuspendLayout();
             // 
             // btn_dado
             // 
-            btn_dado.Location = new Point(107, 231);
+            btn_dado.Location = new Point(24, 231);
             btn_dado.Name = "btn_dado";
             btn_dado.Size = new Size(97, 23);
             btn_dado.TabIndex = 1;
@@ -52,16 +54,15 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(133, 213);
+            label1.Location = new Point(55, 213);
             label1.Name = "label1";
-            label1.Size = new Size(38, 15);
+            label1.Size = new Size(0, 15);
             label1.TabIndex = 2;
-            label1.Text = "label1";
             // 
             // pictureBox2
             // 
             pictureBox2.BackgroundImageLayout = ImageLayout.Stretch;
-            pictureBox2.Location = new Point(93, 59);
+            pictureBox2.Location = new Point(12, 42);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(131, 119);
             pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
@@ -71,31 +72,42 @@
             // pct_pedina
             // 
             pct_pedina.Image = (Image)resources.GetObject("pct_pedina.Image");
-            pct_pedina.Location = new Point(280, 397);
+            pct_pedina.Location = new Point(280, 408);
             pct_pedina.Name = "pct_pedina";
-            pct_pedina.Size = new Size(62, 41);
+            pct_pedina.Size = new Size(42, 18);
             pct_pedina.SizeMode = PictureBoxSizeMode.StretchImage;
             pct_pedina.TabIndex = 4;
             pct_pedina.TabStop = false;
-            pct_pedina.Click += pictureBox1_Click;
             // 
-            // pictureBox3
+            // pct_gioco
             // 
-            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
-            pictureBox3.Location = new Point(280, 12);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(508, 426);
-            pictureBox3.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox3.TabIndex = 5;
-            pictureBox3.TabStop = false;
+            pct_gioco.Image = (Image)resources.GetObject("pct_gioco.Image");
+            pct_gioco.Location = new Point(280, 2);
+            pct_gioco.Name = "pct_gioco";
+            pct_gioco.Size = new Size(517, 445);
+            pct_gioco.SizeMode = PictureBoxSizeMode.StretchImage;
+            pct_gioco.TabIndex = 5;
+            pct_gioco.TabStop = false;
+            // 
+            // pct_pedina1
+            // 
+            pct_pedina1.Image = (Image)resources.GetObject("pct_pedina1.Image");
+            pct_pedina1.Location = new Point(280, 432);
+            pct_pedina1.Name = "pct_pedina1";
+            pct_pedina1.Size = new Size(42, 15);
+            pct_pedina1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pct_pedina1.TabIndex = 6;
+            pct_pedina1.TabStop = false;
+            pct_pedina1.Click += pictureBox1_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(pct_pedina1);
             Controls.Add(pct_pedina);
-            Controls.Add(pictureBox3);
+            Controls.Add(pct_gioco);
             Controls.Add(pictureBox2);
             Controls.Add(label1);
             Controls.Add(btn_dado);
@@ -103,7 +115,8 @@
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pct_pedina).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pct_gioco).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pct_pedina1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -113,6 +126,7 @@
         private Label label1;
         private PictureBox pictureBox2;
         private PictureBox pct_pedina;
-        private PictureBox pictureBox3;
+        private PictureBox pct_gioco;
+        private PictureBox pct_pedina1;
     }
 }
