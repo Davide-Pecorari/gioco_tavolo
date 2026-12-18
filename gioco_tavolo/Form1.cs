@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Media;
 using System.Windows.Forms;
 
 namespace gioco_tavolo
@@ -11,37 +15,35 @@ namespace gioco_tavolo
         int turno = 1;
 
         Dictionary<int, int> scaleESerpenti = new Dictionary<int, int>()
-    {
-        // scale
-        { 1, 38 },
-        { 4, 14 },
-        { 9, 31 },
-        { 21, 42 },
-        { 28, 84 },
-        { 51, 67 },
-        { 71, 91 },
-        { 80, 100 },
+        {
+            // scale
+            { 1, 38 },
+            { 4, 14 },
+            { 9, 31 },
+            { 21, 42 },
+            { 28, 84 },
+            { 51, 67 },
+            { 71, 91 },
+            { 80, 100 },
 
-        // serpenti
-        { 17, 7 },
-        { 54, 34 },
-        { 62, 19 },
-        { 64, 60 },
-        { 87, 24 },
-        { 93, 73 },
-        { 95, 75 },
-        { 98, 79 }
-    };
+            // serpenti
+            { 17, 7 },
+            { 54, 34 },
+            { 87, 24 },
+            { 93, 73 },
+            { 62, 19 },
+            { 64, 60 },
+            { 95, 75 },
+            { 98, 79 }
+        };
+
         public Form1()
         {
             InitializeComponent();
         }
 
-
-
         private void btn_dado_Click_1(object sender, EventArgs e)
         {
-
             int numero = generatore.Next(1, 7);
             label1.Text = numero.ToString();
 
@@ -82,10 +84,14 @@ namespace gioco_tavolo
                 if (passi == 100)
                 {
                     MessageBox.Show("Ha vinto il Giocatore 1!");
-                    btn_dado.Enabled = false; // Blocca il bottone a fine partita
+                    btn_dado.Enabled = false;
                 }
 
-                turno = 2; // Passa il turno al Giocatore 2
+                turno = 2;
+
+                turno = 1;
+                lbl_turno1.Text = "Player 1 - Tocca a te";
+                lbl_turno2.Text = "Player 2";
             }
             else
             {
@@ -97,41 +103,22 @@ namespace gioco_tavolo
                     passi1 = scaleESerpenti[passi1];
                 }
 
-                PosizionaPedina(passi, pct_pedina1);
+
+                PosizionaPedina(passi1, pct_pedina1);
 
                 if (passi1 == 100)
                 {
                     MessageBox.Show("Ha vinto il Giocatore 2!");
-                    btn_dado.Enabled = false; // Blocca il bottone a fine partita
+                    btn_dado.Enabled = false;
                 }
 
-                turno = 1; // Torna al Giocatore 1
-            }
+                turno = 1;
 
-            passi += numero;
-
-
-            if (passi > 100)
-            {
-                passi = 100;
-            }
-
-
-            if (scaleESerpenti.ContainsKey(passi))
-            {
-                passi = scaleESerpenti[passi];
-            }
-
-
-            PosizionaPedina(passi);
-
-
-            if (passi == 100)
-            {
-                MessageBox.Show("Hai vinto!");
+                turno = 2;
+                lbl_turno1.Text = "Player 1";
+                lbl_turno2.Text = "player 2 - Tocca a te";
             }
         }
-
 
         private void PosizionaPedina(int casella, PictureBox pedina)
         {
@@ -156,7 +143,7 @@ namespace gioco_tavolo
 
         private void pictureBox1_Click(object sender, EventArgs e)
         {
-           
+
         }
     }
 }
